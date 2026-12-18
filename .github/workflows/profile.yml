@@ -1,0 +1,17 @@
+name: Profile
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  profile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check profile and public file list
+        run: |
+          diff -u <(printf '%s\n' .github/workflows/profile.yml profile/README.md profile/mote.png) <(git ls-files)
+          grep -Fq 'MotelinuxOS/.github/main/profile/mote.png' profile/README.md
+          file profile/mote.png | grep 'PNG image data'
